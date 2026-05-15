@@ -121,7 +121,7 @@ movies, similarity = load_data()
 # ---------------- POSTER FUNCTION ---------------- #
 @st.cache_data(show_spinner=False)
 def fetch_poster(movie_name):
-    api_key = "e7782eea"  # Note: Consider moving this to st.secrets in production
+    api_key = ""  # Add your API key here
     url = f"http://www.omdbapi.com/?t={movie_name}&apikey={api_key}"
     try:
         response = requests.get(url, timeout=5)
@@ -182,7 +182,7 @@ if st.button("Get Recommendations", type="primary"):
 
 # ---------------- SIDEBAR ---------------- #
 with st.sidebar:
-    st.header("🎨 Customize")
+    st.header("Customize")
     st.markdown("**Theme**")
     st.success("Dark Netflix Mode ✓")
     
