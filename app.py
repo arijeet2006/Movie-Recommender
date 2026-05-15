@@ -152,7 +152,7 @@ def recommend(movie):
 col1, col2, col3 = st.columns([1, 3, 1])
 with col2:
     st.markdown("<h1 class='hero-title'>NETFLIX</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='hero-subtitle'>What are we watching tonight? 🍿</p>", unsafe_allow_html=True)
+    st.markdown("<p class='hero-subtitle'>What are we watching tonight?</p>", unsafe_allow_html=True)
 
 # ---------------- MAIN INPUT ---------------- #
 st.markdown("### Search for a movie you love")
@@ -164,11 +164,11 @@ selected_movie = st.selectbox(
 )
 
 # ---------------- RECOMMEND BUTTON ---------------- #
-if st.button("🎬 Get Recommendations", type="primary"):
+if st.button("Get Recommendations", type="primary"):
     with st.spinner("Finding movies you'll love..."):
         names, posters = recommend(selected_movie)
 
-    st.success(f"🔥 Because you watched **{selected_movie}**", icon="🎯")
+    st.success(f"Because you watched **{selected_movie}**")
     
     # Display recommendations
     cols = st.columns(5)
@@ -179,33 +179,6 @@ if st.button("🎬 Get Recommendations", type="primary"):
             st.markdown(f"<div class='movie-title'>{name}</div>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
-# ---------------- EXTRA FUN SECTIONS ---------------- #
-st.markdown("---")
-
-tab1, tab2 = st.tabs(["🔥 Trending Right Now", "🎲 Surprise Me"])
-
-with tab1:
-    st.subheader("Trending This Week")
-    trending = movies.sample(5)  # Fetching 5 to match the 5 columns cleanly
-    cols = st.columns(5)
-    
-    for col, (_, movie) in zip(cols, trending.iterrows()):
-        with col:
-            st.image(fetch_poster(movie['original_title']), use_container_width=True) # FIXED HERE
-            st.caption(movie['original_title'])
-
-with tab2:
-    st.subheader("Feeling Lucky?")
-    if st.button("Surprise Me! 🎲"):
-        random_movie = movies.sample(1)['original_title'].values[0]
-        st.info(f"How about **{random_movie}**?")
-        names, posters = recommend(random_movie)
-        
-        cols = st.columns(5)
-        for col, name, poster in zip(cols, names, posters):
-            with col:
-                st.image(poster, use_container_width=True) # FIXED HERE
-                st.caption(name)
 
 # ---------------- SIDEBAR ---------------- #
 with st.sidebar:
